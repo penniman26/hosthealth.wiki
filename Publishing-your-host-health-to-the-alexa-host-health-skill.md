@@ -26,3 +26,7 @@ crontab -e
 Enable the host health skill. Then say "alexa, ask host health to add host {alphanumeric host ID of length 12}". Make sure you say each letter and digit instead of as a pair and make sure to skip reading the colons.
 
 Once your hosts are linked to your alexa account you can say "alexa, ask host health for a report" to hear your host health.
+
+###Who are penny and sydney?
+
+[[https://s3.amazonaws.com/hosthealth-static-assets/pennysydney.jpeg|alt=sydney and penny]]
