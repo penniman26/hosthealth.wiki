@@ -3,6 +3,8 @@
 You configure your computer to send your disk space and CPU load metrics to https://kwydc0d3o7.execute-api.us-east-1.amazonaws.com/prod using the below commands. Then you enable the host health alexa skill, and then say "alexa, ask host health to add a host {your alphanumeric host ID of length 12}" to associate your alexa account with the published data. Then we know which host data to use when you ask host health for a report.
 ##System Requirements
 
+This does not work for PC windows at the moment. Please feel free to update this doc with a windows client if you develop one.
+
 These commands have been verified for Mac OS X Sierra and Linux RHEL 5. It should work the same on any other posix system.
 ##Publishing your host health
 
