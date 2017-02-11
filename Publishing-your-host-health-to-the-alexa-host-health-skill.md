@@ -29,4 +29,4 @@ Once your hosts are linked to your alexa account you can say "alexa, ask host he
 
 ###Who are penny and sydney?
 
-[[https://s3.amazonaws.com/hosthealth-static-assets/pennysydney.jpeg|alt=sydney and penny]]
+![penny and sydney](https://s3.amazonaws.com/hosthealth-static-assets/pennysydney.jpeg)
