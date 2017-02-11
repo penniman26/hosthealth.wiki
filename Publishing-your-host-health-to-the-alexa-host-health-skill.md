@@ -30,4 +30,5 @@ Once your hosts are linked to your alexa account you can say "alexa, ask host he
 ###Who are Penny and Sydney?
 
 They are great dogs named after the song Penny Lane by the Beetles [[https://en.wikipedia.org/wiki/Penny_Lane wiki]] and the NHL hockey player Sydney Crosby [[https://en.wikipedia.org/wiki/Sidney_Crosby wiki]]. Thanks mom for the photo; I stole it from your instagram.
+
 ![penny and sydney](https://s3.amazonaws.com/hosthealth-static-assets/pennysydney.jpeg)
