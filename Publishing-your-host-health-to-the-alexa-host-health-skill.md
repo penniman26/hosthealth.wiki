@@ -37,4 +37,4 @@ They are great dogs named after the song Penny Lane by the Beetles ([wikipedia l
 
 ![penny and sydney](https://s3.amazonaws.com/hosthealth-static-assets/pennysydney.jpeg)
 
-Thank you Mom for the photo
+Photo credit goes to my mom.
