@@ -25,7 +25,7 @@ It may be easier to paste the below code into textEdit and modify the values the
     && curl -H "Content-Type: application/json" -d \
     '{"HostId":"'$(echo $HOSTID)'","diskSpaceTotal":"'$(($diskSpaceTotal/2/1024/1024))'GB","diskSpaceUsed":"'$(($diskSpaceUsed/2/1024/1024))'GB","loadPast1Min":"'$(echo $loadPast1Min)'","friendlyName":"'"$(echo $HOST_NAME)"'","version":"1.0"}' \
     https://kwydc0d3o7.execute-api.us-east-1.amazonaws.com/prod/
-###install it to publish your host health every 1 minute:
+###install it to publish your host health every 1 or 15 minute:
 
 From your Mac or Linux terminal:
 
@@ -36,13 +36,8 @@ From your Mac or Linux terminal:
 Be sure to substitute an alphanumeric ID of length 12 for the HOST_ID value and the friendly name of your host for the value of HOST_NAME. The friendly name is only used when rending responses to your utterances to host health alexa skill. It may be easier to paste the below code into textEdit and modify the values there before pasting to the terminal.
 
     */1 * * * * HOST_NAME="Home Desktop" && HOSTID="1234567890ab" && loadPast1Min=`uptime | grep -ohe 'average.*' | sed 's/,//g' | awk '{ print $2}'` && diskSpaceUsed=`df | sed -n '2p' | awk '{print $3}'` && diskSpaceTotal=`df | sed -n '2p' | awk '{print $2}'` && curl -H "Content-Type: application/json" -d '{"HostId":"'$(echo $HOSTID)'","diskSpaceTotal":"'$(($diskSpaceTotal/2/1024/1024))'GB","diskSpaceUsed":"'$(($diskSpaceUsed/2/1024/1024))'GB","loadPast1Min":"'$(echo $loadPast1Min)'","friendlyName":"'"$(echo $HOST_NAME)"'","version":"1.0"}' https://kwydc0d3o7.execute-api.us-east-1.amazonaws.com/prod/  >/dev/null 2>&1
-###install it to publish your host health every 15 minutes:
 
-    crontab -e
-
-(That opens a VIM editor. Type ":set paste" without the quotes, then type "i" without the quotes. Then paste in the below text and type escape key, ":", "w", and "q" without the quotes. You may need to press enter again to exit.)
-
-Be sure to substitute an alphanumeric ID of length 12 for the HOST_ID value and the friendly name of your host for the value of HOST_NAME. The friendly name is only used when rending responses to your utterances to host health alexa skill. It may be easier to paste the below code into textEdit and modify the values there before pasting to the terminal.
+Or 15 minutes:
 
     */15 * * * * HOST_NAME="Home Desktop" && HOSTID="1234567890ab" && loadPast1Min=`uptime | grep -ohe 'average.*' | sed 's/,//g' | awk '{ print $2}'` && diskSpaceUsed=`df | sed -n '2p' | awk '{print $3}'` && diskSpaceTotal=`df | sed -n '2p' | awk '{print $2}'` && curl -H "Content-Type: application/json" -d '{"HostId":"'$(echo $HOSTID)'","diskSpaceTotal":"'$(($diskSpaceTotal/2/1024/1024))'GB","diskSpaceUsed":"'$(($diskSpaceUsed/2/1024/1024))'GB","loadPast1Min":"'$(echo $loadPast1Min)'","friendlyName":"'"$(echo $HOST_NAME)"'","version":"1.0"}' https://kwydc0d3o7.execute-api.us-east-1.amazonaws.com/prod/  >/dev/null 2>&1
 
