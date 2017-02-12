@@ -8,7 +8,7 @@ This does not work for PC windows at the moment. Please feel free to update this
 These commands have been verified for Mac OS X Sierra and Linux RHEL 5. It should work the same on any other posix system.
 ##Publishing your host health
 
-###To publish your host health once:
+####Publish your host health once:
 You may run the below command (after substituting an alphanumeric ID of length 12 for the HOST_ID value and the friendly name of your host for the value of HOST_NAME) to post your host health once, or follow the "install it to publish your host health every x minute(s)" instructions to keep your host health data up to date for alexa to read back to you.
 
 From your Mac or Linux terminal:
@@ -26,7 +26,7 @@ It may be easier to paste the below code into textEdit and modify the values the
     && curl -H "Content-Type: application/json" -d \
     '{"HostId":"'$(echo $HOSTID)'","diskSpaceTotal":"'$(($diskSpaceTotal/2/1024/1024))'GB","diskSpaceUsed":"'$(($diskSpaceUsed/2/1024/1024))'GB","loadPast1Min":"'$(echo $loadPast1Min)'","friendlyName":"'"$(echo $HOST_NAME)"'","version":"1.0"}' \
     https://kwydc0d3o7.execute-api.us-east-1.amazonaws.com/prod/
-###install it to publish your host health every 1 or 15 minutes:
+###Install it to publish your host health every 1 or 15 minutes:
 
 From your Mac or Linux terminal:
 
