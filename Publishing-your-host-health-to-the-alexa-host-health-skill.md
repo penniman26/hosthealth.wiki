@@ -8,39 +8,43 @@ This does not work for PC windows at the moment. Please feel free to update this
 These commands have been verified for Mac OS X Sierra and Linux RHEL 5. It should work the same on any other posix system.
 ##Publishing your host health
 
-You may run the below command (after substituting an alphanumeric ID of length 12 for the HOST_ID value) to post your host health once, or follow the "install it to run every x minute(s)" instructions to keep your host health data up to date for alexa to read back to you.
+You may run the below command (after substituting an alphanumeric ID of length 12 for the HOST_ID value and the friendly name of your host for the value of HOST_NAME) to post your host health once, or follow the "install it to run every x minute(s)" instructions to keep your host health data up to date for alexa to read back to you.
 
-    HOST_ID='12334567890ab' \
+    HOST_NAME="Home Desktop" \
+    && HOSTID="123456789012" \
     && loadPast1Min=`uptime | grep -ohe 'average.*' | sed 's/,//g' | awk '{ print $2}'` \
-    && diskSpaceUsed=`df | sed -n '2p' | awk '{print $3}'` && diskSpaceTotal=`df | sed -n '2p' | awk '{print $2}'` \
-    && curl -H "Content-Type: application/json" \
-    -d '{"HostId":"$(echo $HOST_ID)","diskSpaceTotal":"'$(($diskSpaceTotal/2/1024/1024))'GB","diskSpaceUsed":"'$(($diskSpaceUsed/2/1024/1024))'GB","loadPast1Min":"'$(echo $loadPast1Min)'","friendlyName":"Home Desktop","version":"1.0"}' \
+    && diskSpaceUsed=`df | sed -n '2p' | awk '{print $3}'` \
+    && diskSpaceTotal=`df | sed -n '2p' | awk '{print $2}'` \
+    && curl -H "Content-Type: application/json" -d \
+    '{"HostId":"'$(echo $HOSTID)'","diskSpaceTotal":"'$(($diskSpaceTotal/2/1024/1024))'GB","diskSpaceUsed":"'$(($diskSpaceUsed/2/1024/1024))'GB","loadPast1Min":"'$(echo $loadPast1Min)'","friendlyName":"'"$(echo $HOST_NAME)"'","version":"1.0"}' \
     https://hosthealth.pennysydney.dog
 ###install it to run every 1 minute:
 
-(after substituting an alphanumeric ID of length 12 for the HOST_ID value) 
+(after substituting an alphanumeric ID of length 12 for the HOST_ID value and the friendly name of your host for the value of HOST_NAME)
 
 crontab -e (opens a VIM editor. just need to paste this in. if the pasting screws up the formatting, use ":set paste" before pasting in vim)
 
-    */1 * * * * HOST_ID='12334567890ab' \
+    */1 * * * * HOST_NAME="Home Desktop" \
+    && HOSTID="123456789012" \
     && loadPast1Min=`uptime | grep -ohe 'average.*' | sed 's/,//g' | awk '{ print $2}'` \
     && diskSpaceUsed=`df | sed -n '2p' | awk '{print $3}'` \
     && diskSpaceTotal=`df | sed -n '2p' | awk '{print $2}'` \
     && curl -H "Content-Type: application/json" -d \
-    '{"HostId":"$(echo $HOST_ID)","diskSpaceTotal":"'$(($diskSpaceTotal/2/1024/1024))'GB","diskSpaceUsed":"'$(($diskSpaceUsed/2/1024/1024))'GB","loadPast1Min":"'$(echo $loadPast1Min)'","friendlyName":"Home Desktop","version":"1.0"}' \
+    '{"HostId":"'$(echo $HOSTID)'","diskSpaceTotal":"'$(($diskSpaceTotal/2/1024/1024))'GB","diskSpaceUsed":"'$(($diskSpaceUsed/2/1024/1024))'GB","loadPast1Min":"'$(echo $loadPast1Min)'","friendlyName":"'"$(echo $HOST_NAME)"'","version":"1.0"}' \
     https://hosthealth.pennysydney.dog >/dev/null 2>&1
 ###install it to run every 15 minutes:
 
-(after substituting an alphanumeric ID of length 12 for the HOST_ID value) 
+(after substituting an alphanumeric ID of length 12 for the HOST_ID value and the friendly name of your host for the value of HOST_NAME) 
 
 crontab -e
 
-    */15 * * * * HOST_ID='12334567890ab' \
+    */15 * * * * HOST_NAME="Home Desktop" \
+    && HOSTID="123456789012" \
     && loadPast1Min=`uptime | grep -ohe 'average.*' | sed 's/,//g' | awk '{ print $2}'` \
     && diskSpaceUsed=`df | sed -n '2p' | awk '{print $3}'` \
     && diskSpaceTotal=`df | sed -n '2p' | awk '{print $2}'` \
     && curl -H "Content-Type: application/json" -d \
-    '{"HostId":"$(echo $HOST_ID)","diskSpaceTotal":"'$(($diskSpaceTotal/2/1024/1024))'GB","diskSpaceUsed":"'$(($diskSpaceUsed/2/1024/1024))'GB","loadPast1Min":"'$(echo $loadPast1Min)'","friendlyName":"Home Desktop","version":"1.0"}' \
+    '{"HostId":"'$(echo $HOSTID)'","diskSpaceTotal":"'$(($diskSpaceTotal/2/1024/1024))'GB","diskSpaceUsed":"'$(($diskSpaceUsed/2/1024/1024))'GB","loadPast1Min":"'$(echo $loadPast1Min)'","friendlyName":"'"$(echo $HOST_NAME)"'","version":"1.0"}' \
     https://hosthealth.pennysydney.dog >/dev/null 2>&1
 ###What's next?
 
