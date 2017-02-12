@@ -10,6 +10,8 @@ These commands have been verified for Mac OS X Sierra and Linux RHEL 5. It shoul
 
 You may run the below command (after substituting an alphanumeric ID of length 12 for the HOST_ID value and the friendly name of your host for the value of HOST_NAME) to post your host health once, or follow the "install it to run every x minute(s)" instructions to keep your host health data up to date for alexa to read back to you.
 
+From your Mac or Linux terminal:
+
     HOST_NAME="Home Desktop" \
     && HOSTID="123456789012" \
     && loadPast1Min=`uptime | grep -ohe 'average.*' | sed 's/,//g' | awk '{ print $2}'` \
@@ -22,7 +24,11 @@ You may run the below command (after substituting an alphanumeric ID of length 1
 
 (after substituting an alphanumeric ID of length 12 for the HOST_ID value and the friendly name of your host for the value of HOST_NAME)
 
-crontab -e (opens a VIM editor. just need to paste this in. if the pasting screws up the formatting, use ":set paste" before pasting in vim)
+From your Mac or Linux terminal:
+
+    crontab -e
+
+(That opens a VIM editor. Type ":set paste" without the quotes, then type "i" without the quotes. Then paste in the below text and type escape key, ":", "w", and "q" without the quotes. You may need to press enter again to exit.)
 
     */1 * * * * HOST_NAME="Home Desktop" \
     && HOSTID="123456789012" \
@@ -36,7 +42,9 @@ crontab -e (opens a VIM editor. just need to paste this in. if the pasting screw
 
 (after substituting an alphanumeric ID of length 12 for the HOST_ID value and the friendly name of your host for the value of HOST_NAME) 
 
-crontab -e
+    crontab -e
+
+(That opens a VIM editor. Type ":set paste" without the quotes, then type "i" without the quotes. Then paste in the below text and type escape key, ":", "w", and "q" without the quotes. You may need to press enter again to exit.)
 
     */15 * * * * HOST_NAME="Home Desktop" \
     && HOSTID="123456789012" \
