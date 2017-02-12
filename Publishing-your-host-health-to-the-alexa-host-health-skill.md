@@ -22,7 +22,7 @@ From your Mac or Linux terminal:
     && curl -H "Content-Type: application/json" -d \
     '{"HostId":"'$(echo $HOSTID)'","diskSpaceTotal":"'$(($diskSpaceTotal/2/1024/1024))'GB","diskSpaceUsed":"'$(($diskSpaceUsed/2/1024/1024))'GB","loadPast1Min":"'$(echo $loadPast1Min)'","friendlyName":"'"$(echo $HOST_NAME)"'","version":"1.0"}' \
     https://hosthealth.pennysydney.dog
-###install it to run every 1 minute:
+###install it to publish your host health every 1 minute:
 
 From your Mac or Linux terminal:
 
@@ -40,7 +40,7 @@ From your Mac or Linux terminal:
     && curl -H "Content-Type: application/json" -d \
     '{"HostId":"'$(echo $HOSTID)'","diskSpaceTotal":"'$(($diskSpaceTotal/2/1024/1024))'GB","diskSpaceUsed":"'$(($diskSpaceUsed/2/1024/1024))'GB","loadPast1Min":"'$(echo $loadPast1Min)'","friendlyName":"'"$(echo $HOST_NAME)"'","version":"1.0"}' \
     https://hosthealth.pennysydney.dog >/dev/null 2>&1
-###install it to run every 15 minutes:
+###install it to publish your host health every 15 minutes:
 
     crontab -e
 
