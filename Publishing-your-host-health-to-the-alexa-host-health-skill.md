@@ -1,6 +1,6 @@
 #How it works
 
-You configure your computer to send your disk space and CPU load metrics to https://hosthealth.pennysydney.dog using the below commands. Then you enable the host health alexa skill, and then say "alexa, ask host health to add a host {your alphanumeric host ID of length 12}" to associate your alexa account with the published data. Then we know which host data to use when you ask host health for a report.
+You configure your computer to send your disk space and CPU load metrics to https://kwydc0d3o7.execute-api.us-east-1.amazonaws.com/prod/ using the below commands. Then you enable the host health alexa skill, and then say "alexa, ask host health to add a host {your alphanumeric host ID of length 12}" to associate your alexa account with the published data. Then we know which host data to use when you ask host health for a report.
 ##System Requirements
 
 This does not work for PC windows at the moment. Please feel free to update this doc with a windows client if you develop one.
@@ -21,7 +21,7 @@ From your Mac or Linux terminal:
     && diskSpaceTotal=`df | sed -n '2p' | awk '{print $2}'` \
     && curl -H "Content-Type: application/json" -d \
     '{"HostId":"'$(echo $HOSTID)'","diskSpaceTotal":"'$(($diskSpaceTotal/2/1024/1024))'GB","diskSpaceUsed":"'$(($diskSpaceUsed/2/1024/1024))'GB","loadPast1Min":"'$(echo $loadPast1Min)'","friendlyName":"'"$(echo $HOST_NAME)"'","version":"1.0"}' \
-    https://hosthealth.pennysydney.dog
+    https://kwydc0d3o7.execute-api.us-east-1.amazonaws.com/prod/
 ###install it to publish your host health every 1 minute:
 
 From your Mac or Linux terminal:
@@ -32,7 +32,7 @@ From your Mac or Linux terminal:
 
 Be sure to substitute an alphanumeric ID of length 12 for the HOST_ID value and the friendly name of your host for the value of HOST_NAME
 
-    */1 * * * * HOST_NAME="Home Desktop" && HOSTID="1234567890ab" && loadPast1Min=`uptime | grep -ohe 'average.*' | sed 's/,//g' | awk '{ print $2}'` && diskSpaceUsed=`df | sed -n '2p' | awk '{print $3}'` && diskSpaceTotal=`df | sed -n '2p' | awk '{print $2}'` && curl -H "Content-Type: application/json" -d '{"HostId":"'$(echo $HOSTID)'","diskSpaceTotal":"'$(($diskSpaceTotal/2/1024/1024))'GB","diskSpaceUsed":"'$(($diskSpaceUsed/2/1024/1024))'GB","loadPast1Min":"'$(echo $loadPast1Min)'","friendlyName":"'"$(echo $HOST_NAME)"'","version":"1.0"}' https://hosthealth.pennysydney.dog  >/dev/null 2>&1
+    */1 * * * * HOST_NAME="Home Desktop" && HOSTID="1234567890ab" && loadPast1Min=`uptime | grep -ohe 'average.*' | sed 's/,//g' | awk '{ print $2}'` && diskSpaceUsed=`df | sed -n '2p' | awk '{print $3}'` && diskSpaceTotal=`df | sed -n '2p' | awk '{print $2}'` && curl -H "Content-Type: application/json" -d '{"HostId":"'$(echo $HOSTID)'","diskSpaceTotal":"'$(($diskSpaceTotal/2/1024/1024))'GB","diskSpaceUsed":"'$(($diskSpaceUsed/2/1024/1024))'GB","loadPast1Min":"'$(echo $loadPast1Min)'","friendlyName":"'"$(echo $HOST_NAME)"'","version":"1.0"}' https://kwydc0d3o7.execute-api.us-east-1.amazonaws.com/prod/  >/dev/null 2>&1
 ###install it to publish your host health every 15 minutes:
 
     crontab -e
@@ -41,7 +41,7 @@ Be sure to substitute an alphanumeric ID of length 12 for the HOST_ID value and 
 
 Be sure to substitute an alphanumeric ID of length 12 for the HOST_ID value and the friendly name of your host for the value of HOST_NAME
 
-    */15 * * * * HOST_NAME="Home Desktop" && HOSTID="1234567890ab" && loadPast1Min=`uptime | grep -ohe 'average.*' | sed 's/,//g' | awk '{ print $2}'` && diskSpaceUsed=`df | sed -n '2p' | awk '{print $3}'` && diskSpaceTotal=`df | sed -n '2p' | awk '{print $2}'` && curl -H "Content-Type: application/json" -d '{"HostId":"'$(echo $HOSTID)'","diskSpaceTotal":"'$(($diskSpaceTotal/2/1024/1024))'GB","diskSpaceUsed":"'$(($diskSpaceUsed/2/1024/1024))'GB","loadPast1Min":"'$(echo $loadPast1Min)'","friendlyName":"'"$(echo $HOST_NAME)"'","version":"1.0"}' https://hosthealth.pennysydney.dog  >/dev/null 2>&1
+    */15 * * * * HOST_NAME="Home Desktop" && HOSTID="1234567890ab" && loadPast1Min=`uptime | grep -ohe 'average.*' | sed 's/,//g' | awk '{ print $2}'` && diskSpaceUsed=`df | sed -n '2p' | awk '{print $3}'` && diskSpaceTotal=`df | sed -n '2p' | awk '{print $2}'` && curl -H "Content-Type: application/json" -d '{"HostId":"'$(echo $HOSTID)'","diskSpaceTotal":"'$(($diskSpaceTotal/2/1024/1024))'GB","diskSpaceUsed":"'$(($diskSpaceUsed/2/1024/1024))'GB","loadPast1Min":"'$(echo $loadPast1Min)'","friendlyName":"'"$(echo $HOST_NAME)"'","version":"1.0"}' https://kwydc0d3o7.execute-api.us-east-1.amazonaws.com/prod/  >/dev/null 2>&1
 ###What's next?
 
 Enable the host health skill. Then say "alexa, ask host health to add host {alphanumeric host ID of length 12}". Make sure you say each letter and digit instead of as a pair and make sure to skip reading the colons.
