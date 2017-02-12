@@ -12,6 +12,8 @@ You may run the below command (after substituting an alphanumeric ID of length 1
 
 From your Mac or Linux terminal:
 
+    # be sure to substitute an alphanumeric ID of length 12 for the HOST_ID value and
+    # the friendly name of your host for the value of HOST_NAME
     HOST_NAME="Home Desktop" \
     && HOSTID="123456789012" \
     && loadPast1Min=`uptime | grep -ohe 'average.*' | sed 's/,//g' | awk '{ print $2}'` \
@@ -22,14 +24,14 @@ From your Mac or Linux terminal:
     https://hosthealth.pennysydney.dog
 ###install it to run every 1 minute:
 
-(after substituting an alphanumeric ID of length 12 for the HOST_ID value and the friendly name of your host for the value of HOST_NAME)
-
 From your Mac or Linux terminal:
 
     crontab -e
 
 (That opens a VIM editor. Type ":set paste" without the quotes, then type "i" without the quotes. Then paste in the below text and type escape key, ":", "w", and "q" without the quotes. You may need to press enter again to exit.)
 
+    # be sure to substitute an alphanumeric ID of length 12 for the HOST_ID value and
+    # the friendly name of your host for the value of HOST_NAME
     */1 * * * * HOST_NAME="Home Desktop" \
     && HOSTID="123456789012" \
     && loadPast1Min=`uptime | grep -ohe 'average.*' | sed 's/,//g' | awk '{ print $2}'` \
@@ -40,12 +42,12 @@ From your Mac or Linux terminal:
     https://hosthealth.pennysydney.dog >/dev/null 2>&1
 ###install it to run every 15 minutes:
 
-(after substituting an alphanumeric ID of length 12 for the HOST_ID value and the friendly name of your host for the value of HOST_NAME) 
-
     crontab -e
 
 (That opens a VIM editor. Type ":set paste" without the quotes, then type "i" without the quotes. Then paste in the below text and type escape key, ":", "w", and "q" without the quotes. You may need to press enter again to exit.)
 
+    # be sure to substitute an alphanumeric ID of length 12 for the HOST_ID value and
+    # the friendly name of your host for the value of HOST_NAME
     */15 * * * * HOST_NAME="Home Desktop" \
     && HOSTID="123456789012" \
     && loadPast1Min=`uptime | grep -ohe 'average.*' | sed 's/,//g' | awk '{ print $2}'` \
