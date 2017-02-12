@@ -9,7 +9,7 @@ These commands have been verified for Mac OS X Sierra and Linux RHEL 5. It shoul
 ##Publishing your host health
 
 ####Publish your host health once:
-After substituting an alphanumeric ID of length 12 for the HOST_ID value, and after substituting the name of your host you'd like alexa to use for the value of HOST_NAME, you may run the below command to post your host health once, or follow the "install it to publish your host health every x minute(s)" instructions to keep your host health data up to date for alexa to read back to you.
+After substituting an alphanumeric ID of length 12 for the HOST_ID value, and after substituting the name of your host you'd like alexa to use for the value of HOST_NAME, you may run the below command to post your host health once, or follow the [install it to publish your host health every 1 or 15 minutes section](https://github.com/penniman26/hosthealth/wiki/Publishing-your-host-health-to-the-alexa-host-health-skill#install-it-to-publish-your-host-health-every-1-or-15-minutes) "install it to publish your host health every x minute(s)" instructions to keep your host health data up to date for alexa to read back to you.
 
 From your Mac or Linux terminal:
 
