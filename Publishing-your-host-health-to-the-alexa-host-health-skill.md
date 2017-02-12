@@ -45,11 +45,6 @@ Be sure to substitute an alphanumeric ID of length 12 for the HOST_ID value and 
 Be sure to substitute an alphanumeric ID of length 12 for the HOST_ID value and the friendly name of your host for the value of HOST_NAME. The friendly name is only used when rending responses to your utterances to host health alexa skill. It may be easier to paste the below code into textEdit and modify the values there before pasting to the terminal.
 
     */15 * * * * HOST_NAME="Home Desktop" && HOSTID="1234567890ab" && loadPast1Min=`uptime | grep -ohe 'average.*' | sed 's/,//g' | awk '{ print $2}'` && diskSpaceUsed=`df | sed -n '2p' | awk '{print $3}'` && diskSpaceTotal=`df | sed -n '2p' | awk '{print $2}'` && curl -H "Content-Type: application/json" -d '{"HostId":"'$(echo $HOSTID)'","diskSpaceTotal":"'$(($diskSpaceTotal/2/1024/1024))'GB","diskSpaceUsed":"'$(($diskSpaceUsed/2/1024/1024))'GB","loadPast1Min":"'$(echo $loadPast1Min)'","friendlyName":"'"$(echo $HOST_NAME)"'","version":"1.0"}' https://kwydc0d3o7.execute-api.us-east-1.amazonaws.com/prod/  >/dev/null 2>&1
-###What's next?
-
-Enable the host health skill. Then say "alexa, ask host health to add host {alphanumeric host ID of length 12}". Make sure you say each letter and digit instead of as a pair and make sure to skip reading the colons.
-
-Once your hosts are linked to your alexa account you can say "alexa, ask host health for a report" to hear your host health.
 
 ###Who are Penny and Sydney?
 
