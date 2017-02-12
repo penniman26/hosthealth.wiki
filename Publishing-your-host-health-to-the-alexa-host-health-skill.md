@@ -8,7 +8,7 @@ This does not work for PC windows at the moment. Please feel free to update this
 These commands have been verified for Mac OS X Sierra and Linux RHEL 5. It should work the same on any other posix system.
 ##Publishing your host health
 
-You may run the below command (after substituting an alphanumeric ID of length 12 for the HOST_ID value and the friendly name of your host for the value of HOST_NAME) to post your host health once, or follow the "install it to run every x minute(s)" instructions to keep your host health data up to date for alexa to read back to you.
+You may run the below command (after substituting an alphanumeric ID of length 12 for the HOST_ID value and the friendly name of your host for the value of HOST_NAME) to post your host health once, or follow the "install it to publish your host health every x minute(s)" instructions to keep your host health data up to date for alexa to read back to you.
 
 From your Mac or Linux terminal:
 
