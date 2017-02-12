@@ -26,7 +26,7 @@ It may be easier to paste the below code into textEdit and modify the values the
     && curl -H "Content-Type: application/json" -d \
     '{"HostId":"'$(echo $HOSTID)'","diskSpaceTotal":"'$(($diskSpaceTotal/2/1024/1024))'GB","diskSpaceUsed":"'$(($diskSpaceUsed/2/1024/1024))'GB","loadPast1Min":"'$(echo $loadPast1Min)'","friendlyName":"'"$(echo $HOST_NAME)"'","version":"1.0"}' \
     https://kwydc0d3o7.execute-api.us-east-1.amazonaws.com/prod/
-###Install it to publish your host health every 1 or 15 minutes:
+####Install it to publish your host health every 1 or 15 minutes:
 
 From your Mac or Linux terminal:
 
