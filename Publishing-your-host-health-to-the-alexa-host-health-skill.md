@@ -13,8 +13,6 @@ After substituting an alphanumeric ID of length 12 for the HOST_ID value, and af
 
 From your Mac or Linux terminal:
 
-It may be easier to paste the below code into textEdit and modify the values there before pasting to the terminal.
-
     # be sure to substitute an alphanumeric ID of length 12 for the HOST_ID value and
     # the friendly name of your host for the value of HOST_NAME. The friendly name is
     # only used when rending responses to your utterances to host health alexa skill.
@@ -34,7 +32,7 @@ From your Mac or Linux terminal:
 
 (That opens a VIM editor. Type ":set paste" without the quotes, then type "i" without the quotes. Then paste in the below text and type escape key, ":", "w", and "q" without the quotes. You may need to press enter again to exit.)
 
-Be sure to substitute an alphanumeric ID of length 12 for the HOST_ID value and the friendly name of your host for the value of HOST_NAME. The friendly name is only used when rending responses to your utterances to host health alexa skill. It may be easier to paste the below code into textEdit and modify the values there before pasting to the terminal.
+Be sure to substitute an alphanumeric ID of length 12 for the HOST_ID value and the friendly name of your host for the value of HOST_NAME. The friendly name is only used when rending responses to your utterances to host health alexa skill.
 
 Every 1 minute:
 
